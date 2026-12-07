@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rediscover Advent!</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Lato,Helvetica,Arial,sans-serif;color:#555;background:#c9d3c0;}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:url('background.jpg') center bottom / cover no-repeat;
+}
+
+/* Narrow screens: keep the whole scene visible instead of cropping */
+@media (max-aspect-ratio: 1/1){
+  body::before{
+    background-size:contain;       /* shows the full photo width */
+    background-position:center 30%;
+  }
+}
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.card{background:rgba(255,255,255,.87);max-width:520px;width:100%;padding:40px 36px;border-radius:4px;
+box-shadow:0 10px 40px rgba(0,0,0,.45);text-align:center}
+h1{margin:0 0 16px;font-size:2.4rem;color:#444}
+h2{margin:0 0 16px;color:#444}
+p{line-height:1.6;font-size:.98rem}
+hr{border:0;border-top:1px solid #ddd;margin:24px 0}
+.btn{display:inline-block;margin:6px;padding:11px 28px;border:0;border-radius:3px;background:#3a5a78;color:#fff;
+font-size:1rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:#27425b}
+form{text-align:left}
+label{display:block;margin:12px 0 4px;font-size:.9rem}
+input,textarea{width:100%;padding:10px;border:1px solid #bbb;border-radius:3px;font:inherit}
+form .btn{margin-top:18px;width:100%}
+.hp{position:absolute;left:-9999px}
+</style></head><body>
+
+<section id="home"><div class="card">
+<h1>Rediscover Advent!</h1>
+<p>Short description of the product goes here. Replace this text with your own words.</p>
+<hr>
+<a class="btn" href="#contact">Contact Us</a>
+<a class="btn" href="#about">About</a>
+</div></section>
+
+<section id="contact"><div class="card">
+<h2>Contact Us</h2>
+<!-- Replace YOUR_EMAIL@example.com with your address. First submission triggers a one-time activation email from FormSubmit. -->
+<form action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+<input type="hidden" name="_subject" value="New Rediscover Advent! inquiry">
+<input type="hidden" name="_captcha" value="true">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<label for="name">Name</label><input id="name" name="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" required>
+<label for="phone">Telephone</label><input id="phone" name="phone" type="tel">
+<label for="comment">Comments</label><textarea id="comment" name="comment" rows="5"></textarea>
+<button class="btn" type="submit">Send</button>
+</form>
+<p><a href="#home">&uarr; Back to top</a></p>
+</div></section>
+
+<section id="about"><div class="card">
+<h2>About Us</h2>
+<p>Rediscover Advent! is proudly manufactured in Virginia, USA. Add more about your materials, process, and story here.</p>
+<a class="btn" href="#home">Back to top</a>
+</div></section>
+</body></html>
