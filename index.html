@@ -5,18 +5,29 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Lato,Helvetica,Arial,sans-serif;color:#555;background:#c9d3c0;}
+body{margin:0;font-family:Lato,Helvetica,Arial,sans-serif;color:#555;background:#000;}
+
+/* Photo: bottom-left, full image visible, black fills the rest */
 body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:url('background.jpg') center bottom / cover no-repeat;
+  content:"";position:fixed;z-index:-1;
+  left:0;bottom:0;
+  width:70vw;height:70vh;          /* bottom-left quarter of the screen */
+  background:url('background.jpg') left bottom / contain no-repeat;
 }
 
-/* Narrow screens: keep the whole scene visible instead of cropping */
-@media (max-aspect-ratio: 1/1){
-  body::before{
-    background-size:contain;       /* shows the full photo width */
-    background-position:center 30%;
-  }
+/* Cards: centered inside the right third of the screen */
+section{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:flex-start;padding:30px 16px;
+  margin-left:56.667%;      /* start at the right-hand third */
+  width:33.333%;
+}
+.card{max-width:100%;}
+
+/* Phones and narrow windows: center the cards again */
+@media (max-width:900px){
+  section{margin-left:0;width:100%;justify-content:center;}
+  .card{max-width:520px;}
 }
 section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
 .card{background:rgba(255,255,255,.87);max-width:520px;width:100%;padding:40px 36px;border-radius:4px;
@@ -46,7 +57,7 @@ form .btn{margin-top:18px;width:100%}
 <section id="contact"><div class="card">
 <h2>Contact Us</h2>
 <!-- Replace YOUR_EMAIL@example.com with your address. First submission triggers a one-time activation email from FormSubmit. -->
-<form action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST">
+<form action="https://formsubmit.co/liz@theadventdisplay.com" method="POST">
 <input type="hidden" name="_subject" value="New Rediscover Advent! inquiry">
 <input type="hidden" name="_captcha" value="true">
 <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
